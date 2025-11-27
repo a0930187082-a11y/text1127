@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI增能工作坊 - 報名表</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #a855f7; /* Purple 500 */
+            --secondary-color: #d8b4fe; /* Purple 300 */
+            --accent-color: #f472b6; /* Pink 400 */
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-color: #ffffff;
+            --error-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #1e1b4b 0%, #4c1d95 50%, #701a75 100%);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating Background Emojis */
+        .floating-emoji {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.3;
+            animation: float 6s infinite ease-in-out;
+            z-index: 0;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        /* Container - Glassmorphism */
+        .container {
+            position: relative;
+            z-index: 10;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 600px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, #fff, #d8b4fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: #e9d5ff;
+            margin-bottom: 20px;
+        }
+
+        .info-badges {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .badge:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        /* Form Styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #e9d5ff;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px 16px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+
+        select option {
+            background-color: #2e1065; /* Dark purple for options */
+            color: white;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--secondary-color);
+            background: rgba(0, 0, 0, 0.4);
+            box-shadow: 0 0 15px rgba(216, 180, 254, 0.3);
+        }
+
+        /* Radio Buttons */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 50%;
+            display: grid;
+            place-content: center;
+            transition: 0.2s;
+        }
+
+        input[type="radio"]::before {
+            content: "";
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--accent-color);
+            background-color: var(--accent-color);
+        }
+
+        input[type="radio"]:checked::before {
+            transform: scale(1);
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 114, 182, 0.6);
+            filter: brightness(1.1);
+        }
+
+        .submit-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .submit-btn:disabled {
+            background: #6b7280;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        .footer-highlight {
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        /* Mobile tweaks */
+        @media (max-width: 480px) {
+            .container {
+                padding: 25px;
+            }
+            h1 {
+                font-size: 1.8rem;
+            }
+            .info-badges {
+                flex-direction: column;
+            }
+            .badge {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        /* Loading & Success Overlay */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(5px);
+            z-index: 100;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .success-message {
+            text-align: center;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 20px;
+        }
+
+        .success-icon {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Floating Background Elements -->
+    <div class="floating-emoji" style="top: 10%; left: 5%; animation-delay: 0s;">🤖</div>
+    <div class="floating-emoji" style="top: 20%; right: 10%; animation-delay: 1s;">⚡</div>
+    <div class="floating-emoji" style="top: 60%; left: 8%; animation-delay: 2s;">🧠</div>
+    <div class="floating-emoji" style="top: 80%; right: 5%; animation-delay: 3s;">🚀</div>
+    <div class="floating-emoji" style="top: 40%; left: 85%; animation-delay: 1.5s;">💻</div>
+    <div class="floating-emoji" style="top: 15%; left: 50%; font-size: 1.5rem; opacity: 0.2;">✨</div>
+
+    <div class="container">
+        <header>
+            <h1>🚀 AI 增能工作坊</h1>
+            <p class="subtitle">Empower Your Future with AI</p>
+            
+            <div class="info-badges">
+                <div class="badge">📅 2026/01/11 (日)</div>
+                <div class="badge">🕒 14:00 ~ 17:00</div>
+            </div>
+            <div class="badge" style="margin-top: 10px; width: 100%; justify-content: center; background: rgba(255,255,255,0.05);">
+                📍 感恩樓 13 樓教學部 Einstein 教室
+            </div>
+        </header>
+
+        <form id="registrationForm">
+            <!-- Basic Info -->
+            <div class="form-group">
+                <label for="name">👤 姓名</label>
+                <input type="text" id="name" name="name" placeholder="請輸入您的姓名" required>
+            </div>
+
+            <div class="form-group">
+                <label for="department">🏢 部門名</label>
+                <input type="text" id="department" name="department" placeholder="例如：資訊室" required>
+            </div>
+
+            <div class="form-group">
+                <label for="title">💼 職稱</label>
+                <input type="text" id="title" name="title" placeholder="例如：管理師" required>
+            </div>
+
+            <!-- Dropdown -->
+            <div class="form-group">
+                <label for="category">🩺 負責的職類</label>
+                <select id="category" name="category" required>
+                    <option value="" disabled selected>請選擇職類...</option>
+                    <option value="藥事">💊 藥事</option>
+                    <option value="醫事放射">☢️ 醫事放射</option>
+                    <option value="醫事檢驗">🧪 醫事檢驗</option>
+                    <option value="護理">🏥 護理</option>
+                    <option value="營養">🥗 營養</option>
+                    <option value="呼吸治療">🫁 呼吸治療</option>
+                    <option value="物理治療">🦾 物理治療</option>
+                    <option value="職能治療">👐 職能治療</option>
+                    <option value="臨床心理">🧠 臨床心理</option>
+                    <option value="行政">📂 行政</option>
+                    <option value="其他">✨ 其他</option>
+                </select>
+            </div>
+
+            <!-- Radio Buttons -->
+            <div class="form-group">
+                <label>🎓 是否擔任開課負責人？</label>
+                <div class="radio-group">
+                    <label class="radio-option">
+                        <input type="radio" name="leader" value="是" required> 是
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="leader" value="否"> 否
+                    </label>
+                </div>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="form-group">
+                <label for="email">📧 Email</label>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">📱 聯繫電話</label>
+                <input type="tel" id="phone" name="phone" placeholder="分機或手機" required>
+            </div>
+
+            <button type="submit" class="submit-btn">立即報名 ✨</button>
+        </form>
+
+        <footer>
+            <p>主辦單位：<span class="footer-highlight">教學部</span></p>
+            <p>聯絡人：陳小美 (05) 264-8000 分機 3301</p>
+        </footer>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="overlay" id="successModal">
+        <div class="success-message">
+            <span class="success-icon">🎉</span>
+            <h2 style="font-size: 2rem; margin-bottom: 10px;">報名成功！</h2>
+            <p style="color: #e9d5ff;">您的資料已成功傳送至教學部。</p>
+            <p style="color: #d8b4fe; font-size: 0.9rem; margin-top: 5px;">期待在 Einstein 教室與您相見！</p>
+            <button onclick="closeModal()" style="margin-top: 20px; padding: 10px 30px; border-radius: 50px; border:none; background: white; color: purple; font-weight: bold; cursor: pointer; transition: 0.3s;">
+                關閉
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 重要：已更新您的 Apps Script 網址
+        // ==========================================
+        const googleScriptUrl = 'https://script.google.com/macros/s/AKfycbyuKyHzbXd7BHgwZ-epx-KkK5POHxsZI7b9ZftV_y07CT1PaTj87wCbYB8tI249jqKm/exec'; 
+
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const btn = document.querySelector('.submit-btn');
+            
+            // Check if URL is configured
+            if (googleScriptUrl === 'YOUR_APPS_SCRIPT_WEB_APP_URL_HERE' || googleScriptUrl === '') {
+                // 這是為了預防使用者忘記設定網址的檢查，實際上現在已設定，但保留作為安全措施
+                console.error('Apps Script URL is not set correctly!');
+                // 這裡我們不使用 alert()，改為日誌輸出
+                return;
+            }
+
+            // 1. Gather Data
+            const formData = {
+                name: document.getElementById('name').value,
+                department: document.getElementById('department').value,
+                title: document.getElementById('title').value,
+                category: document.getElementById('category').value,
+                // 確保取得選中的 Radio button 值
+                leader: document.querySelector('input[name="leader"]:checked') ? document.querySelector('input[name="leader"]:checked').value : '未選擇',
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+
+            // 2. UI Loading State
+            const originalText = btn.innerText;
+            btn.innerText = '資料傳送中... 🚀';
+            btn.style.opacity = '0.7';
+            btn.disabled = true;
+
+            // 3. Send Data via Fetch
+            // We use 'text/plain' Content-Type to avoid CORS preflight issues with Google Apps Script
+            fetch(googleScriptUrl, {
+                method: 'POST',
+                body: JSON.stringify(formData),
+                headers: {
+                    "Content-Type": "text/plain;charset=utf-8",
+                },
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                // Apps Script 回傳 JSON，所以我們解析它
+                return response.json(); 
+            })
+            .then(data => {
+                if (data.result === "success") {
+                    // Show Success Modal
+                    document.getElementById('successModal').style.display = 'flex';
+                    
+                    // Reset form
+                    this.reset();
+                } else {
+                    console.error('Apps Script returned an error:', data.error);
+                    // 不使用 alert()，可以在 Console 顯示錯誤
+                    const errorMessage = `報名失敗！請檢查 Apps Script 設定或聯繫陳小美。錯誤: ${data.error || '未知錯誤'}`;
+                    console.error(errorMessage);
+                    alert(errorMessage); // 使用 alert 作為最簡單的錯誤提示，但建議替換為客製化 Modal
+                }
+            })
+            .catch(error => {
+                console.error('Fetch/Network Error:', error);
+                const networkError = `報名失敗 (網路/連線錯誤)。請檢查 Apps Script 部署狀態。`;
+                console.error(networkError);
+                alert(networkError); // 使用 alert 作為最簡單的錯誤提示
+            })
+            .finally(() => {
+                // Reset button
+                btn.innerText = originalText;
+                btn.style.opacity = '1';
+                btn.disabled = false;
+            });
+        });
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Add subtle parallax effect to background emojis
+        document.addEventListener('mousemove', (e) => {
+            const emojis = document.querySelectorAll('.floating-emoji');
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            emojis.forEach((emoji, index) => {
+                const speed = (index + 1) * 20;
+                emoji.style.transform = `translate(${x * speed}px, ${y * speed}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
